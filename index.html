@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UZ HISTORY TEST</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">UZ <span>HISTORY</span></div>
+    <div id="userBar" class="user-bar"></div>
+</header>
+
+<main class="container">
+
+    <section id="loginPage" class="page">
+        <div class="panel hero">
+            <div class="big-icon">🏛️</div>
+            <p class="blue">BILIMINGIZNI SINAB KO‘RING</p>
+            <h1>UZ HISTORY <span>TEST</span></h1>
+            <p class="muted">O‘zbekiston tarixi bo‘yicha 20 ta savol.</p>
+
+            <div id="nameForm">
+                <label>Ismingiz</label>
+                <input id="ism" placeholder="Ismingizni kiriting">
+
+                <label>Familiyangiz</label>
+                <input id="familya" placeholder="Familiyangizni kiriting">
+
+                <button class="primary" onclick="startTest()">TESTNI BOSHLASH →</button>
+            </div>
+
+            <div id="savedProfile" class="hidden">
+                <p id="welcomeText"></p>
+                <button class="primary" onclick="startTest()">TESTNI BOSHLASH →</button>
+                <button class="secondary" onclick="forgetStudent()">Boshqa o‘quvchi</button>
+            </div>
+
+            <button class="text-button" onclick="showAdminLogin()">Admin paneli</button>
+        </div>
+    </section>
+
+    <section id="quizPage" class="page hidden">
+        <div class="panel quiz">
+            <div class="quiz-top">
+                <span id="questionNumber">1 / 20</span>
+                <span id="progressText">5%</span>
+            </div>
+            <div class="progress"><div id="progressBar"></div></div>
+
+            <div id="questionImage" class="question-image">🏛️</div>
+            <h2 id="questionText"></h2>
+            <div id="answers" class="answers"></div>
+
+            <div class="quiz-bottom">
+                <span id="answerStatus">Javobni tanlang</span>
+                <button id="nextBtn" class="primary" disabled onclick="nextQuestion()">Keyingi →</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="resultPage" class="page hidden">
+        <div class="panel result">
+            <div class="big-icon">🏆</div>
+            <p class="blue">TEST YAKUNLANDI</p>
+            <h1>Natijangiz</h1>
+            <h3 id="resultName"></h3>
+
+            <div class="score">
+                <strong id="correctCount">0</strong>
+                <span>/ 20</span>
+            </div>
+
+            <div class="result-stats">
+                <div><strong id="rightCount">0</strong><span>To‘g‘ri</span></div>
+                <div><strong id="wrongCount">0</strong><span>Noto‘g‘ri</span></div>
+                <div><strong id="grade">2</strong><span>Baho</span></div>
+            </div>
+
+            <p id="resultMessage" class="muted"></p>
+            <button class="primary" onclick="retakeTest()">QAYTA TEST ISHLASH</button>
+        </div>
+    </section>
+
+    <section id="adminLoginPage" class="page hidden">
+        <div class="panel hero">
+            <div class="big-icon">🔐</div>
+            <h1>ADMIN <span>PANEL</span></h1>
+
+            <label>Admin email</label>
+            <input type="email" id="adminEmail" placeholder="Admin email">
+
+            <label>Parol</label>
+            <input type="password" id="adminPassword" placeholder="Admin parol">
+
+            <button class="primary" onclick="adminLogin()">KIRISH →</button>
+            <p id="adminError" class="error"></p>
+            <button class="text-button" onclick="goHome()">Orqaga</button>
+        </div>
+    </section>
+
+    <section id="adminPage" class="page hidden">
+        <div class="admin-heading">
+            <div>
+                <p class="blue">BOSHQARUV MARKAZI</p>
+                <h1>Admin <span>paneli</span></h1>
+            </div>
+            <button class="secondary" onclick="adminLogout()">Chiqish</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span>👨‍🎓</span>
+                <p>Jami o‘quvchilar</p>
+                <h2 id="totalStudents">0</h2>
+            </div>
+            <div class="stat">
+                <span>✅</span>
+                <p>Test tugatganlar</p>
+                <h2 id="finishedStudents">0</h2>
+            </div>
+            <div class="stat">
+                <span>📝</span>
+                <p>Savollar</p>
+                <h2 id="totalQuestions">0</h2>
+            </div>
+        </div>
+
+        <div class="panel admin-section">
+            <div class="section-title">
+                <h2>👨‍🎓 O‘quvchilar</h2>
+                <button class="secondary" onclick="loadAdminData()">Yangilash</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ism</th>
+                            <th>Familiya</th>
+                            <th>Kirgan vaqti</th>
+                            <th>Holati</th>
+                            <th>To‘g‘ri</th>
+                            <th>Noto‘g‘ri</th>
+                            <th>Baho</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel admin-section">
+            <h2>⚙️ Savollarni boshqarish</h2>
+
+            <input type="hidden" id="editId">
+
+            <label>Savol</label>
+            <input id="newQuestion" placeholder="Savol matni">
+
+            <label>Emoji</label>
+            <input id="newImage" placeholder="Masalan: 🏛️">
+
+            <label>1-javob</label>
+            <input id="answer1" placeholder="Birinchi javob">
+
+            <label>2-javob</label>
+            <input id="answer2" placeholder="Ikkinchi javob">
+
+            <label>3-javob</label>
+            <input id="answer3" placeholder="Uchinchi javob">
+
+            <label>To‘g‘ri javob</label>
+            <select id="correctAnswer">
+                <option value="0">1-javob</option>
+                <option value="1">2-javob</option>
+                <option value="2">3-javob</option>
+            </select>
+
+            <button class="primary" onclick="saveQuestion()">SAVOLNI SAQLASH</button>
+            <button class="secondary" onclick="clearQuestionForm()">Tozalash</button>
+
+            <div id="questionsList"></div>
+        </div>
+    </section>
+
+</main>
+
+<footer>© 2026 UZ HISTORY TEST</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
